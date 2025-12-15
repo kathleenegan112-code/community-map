@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Task Map</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+text-align: center;
+background: #f2f2f2;
+}
+
+#map {
+position: relative;
+width: 600px;
+height: 400px;
+margin: 20px auto;
+background: #cce5ff;
+border: 3px solid #333;
+}
+
+.place {
+position: absolute;
+padding: 10px;
+background: #4CAF50;
+color: white;
+border-radius: 8px;
+cursor: pointer;
+}
+
+#score {
+font-size: 20px;
+margin-top: 10px;
+}
+
+#message {
+margin-top: 10px;
+font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>My Community Task Map</h1>
+
+<div id="map">
+<!-- Places on the map -->
+<div class="place" style="top: 50px; left: 100px;"
+onclick="completeTask('Park', 'Clean litter')">
+🌳 Park
+</div>
+
+<div class="place" style="top: 200px; left: 250px;"
+onclick="completeTask('School', 'Save energy')">
+🏫 School
+</div>
+
+<div class="place" style="top: 120px; left: 420px;"
+onclick="completeTask('River', 'Protect water')">
+🌊 River
+</div>
+</div>
+
+<div id="score">Score: 0</div>
+<div id="message"></div>
+
+<script>
+let score = 0;
+
+function completeTask(place, task) {
+score += 10;
+document.getElementById("score").innerText = "Score: " + score;
+document.getElementById("message").innerText =
+"✅ " + place + " task completed: " + task + " (+10 points)";
+}
+</script>
+
+</body>
+</html>
